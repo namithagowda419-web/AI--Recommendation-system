@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F0FDF4;
+    color: #1F2937;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F0FDF4;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #10B981;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background-color: #10B981;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-[#D1FAE5] rounded-2xl transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(16,185,129,0.08)];
+  }
+
+  .card:hover {
+    @apply shadow-[0_12px_32px_-8px_rgba(16,185,129,0.2)] border-[#A7F3D0] -translate-y-1;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-300
+           hover:shadow-[0_8px_25px_-5px_rgba(16,185,129,0.4)] hover:scale-[1.03] active:scale-[0.98] cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply border border-[#10B981]/40 text-[#047857] font-semibold
+           px-6 py-3 rounded-xl transition-all duration-300
+           hover:bg-[#D1FAE5]/60 hover:border-[#10B981] hover:scale-[1.02] active:scale-[0.98] cursor-pointer;
+  }
+
+  .chip-default {
+    @apply px-3.5 py-1.5 rounded-xl text-xs font-semibold border
+           transition-all duration-200 cursor-pointer select-none
+           bg-white border-[#A7F3D0] text-[#374151]
+           hover:border-[#10B981] hover:bg-[#D1FAE5]/50 hover:scale-[1.02];
+  }
+
+  .chip-selected {
+    @apply px-3.5 py-1.5 rounded-xl text-xs font-semibold
+           transition-all duration-200 cursor-pointer select-none
+           bg-gradient-to-r from-[#10B981] to-[#059669]
+           text-white border-0 scale-[1.02]
+           shadow-[0_4px_14px_rgba(16,185,129,0.35)];
+  }
+}
