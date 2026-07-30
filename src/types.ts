@@ -18,9 +18,34 @@ export interface RecommendedItem extends Item {
   reason: string;
 }
 
-export type Category = 'All' | 'Courses' | 'Books' | 'Movies' | 'Tools' | 'Articles' | 'YouTube' | 'Internships' | 'Hackathons';
+export type Category =
+  | 'All'
+  | 'Courses'
+  | 'YouTube'
+  | 'Books'
+  | 'Documentation'
+  | 'Repositories'
+  | 'Practice'
+  | 'Articles'
+  | 'Tools'
+  | 'Internships'
+  | 'Hackathons'
+  | 'Career';
 
-export const CATEGORIES: Category[] = ['All', 'Courses', 'Books', 'Movies', 'Tools', 'Articles', 'YouTube', 'Internships', 'Hackathons'];
+export const CATEGORIES: Category[] = [
+  'All',
+  'Courses',
+  'YouTube',
+  'Books',
+  'Documentation',
+  'Repositories',
+  'Practice',
+  'Articles',
+  'Tools',
+  'Internships',
+  'Hackathons',
+  'Career',
+];
 
 export const INTEREST_CHIPS = [
   'Artificial Intelligence',
@@ -38,4 +63,7 @@ export const INTEREST_CHIPS = [
   'Blockchain',
   'Computer Vision',
   'NLP',
+  'Full Stack',
+  'Mobile Dev',
+  'System Design',
 ];

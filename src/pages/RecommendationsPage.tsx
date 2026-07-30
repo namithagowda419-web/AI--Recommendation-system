@@ -15,21 +15,32 @@ export default function RecommendationsPage() {
 
   /* ── Toggle interest chip ── */
   function toggleInterest(tag: string) {
-    setSelectedInterests((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
-    );
+    setSelectedInterests((prev) => {
+      const next = prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag];
+      return next;
+    });
+  }
+
+  /* ── Quick Presets ── */
+  function applyPreset(tags: string[]) {
+    setSelectedInterests(tags);
+    triggerRecommend(tags);
   }
 
   /* ── Generate recommendations ── */
-  function handleGenerate() {
-    if (selectedInterests.length === 0) return;
+  function triggerRecommend(tags: string[]) {
+    if (tags.length === 0) return;
     setIsLoading(true);
     setTimeout(() => {
-      const res = recommend(DATASET, selectedInterests);
+      const res = recommend(DATASET, tags);
       setResults(res);
       setHasGenerated(true);
       setIsLoading(false);
     }, 350);
+  }
+
+  function handleGenerate() {
+    triggerRecommend(selectedInterests);
   }
 
   /* ── Filter results by search + category ── */
@@ -60,7 +71,7 @@ export default function RecommendationsPage() {
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">AI Recommendation Studio</h1>
         <p className="mt-2 text-[#6B7280] text-base">
-          Select interest tags to match against 50+ curated items. Click any card to open the resource directly.
+          Select interest tags to match against 30+ curated resources across Courses, Videos, Repos, Books, Practice, and Opportunities.
         </p>
       </div>
 
@@ -194,15 +205,44 @@ export default function RecommendationsPage() {
 
           {/* Results Area */}
           {!hasGenerated ? (
-            /* Initial Empty State */
-            <div className="card-glass p-16 text-center space-y-4 animate-fade-in border-[#D1FAE5]">
+            /* Initial Empty State with Quick Presets */
+            <div className="card-glass p-10 text-center space-y-6 animate-fade-in border-[#D1FAE5]">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D1FAE5] to-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-3xl mx-auto shadow-sm">
                 🎯
               </div>
-              <h3 className="text-xl font-bold text-[#1F2937]">Select your interests to generate recommendations</h3>
-              <p className="text-[#6B7280] text-sm max-w-md mx-auto leading-relaxed">
-                Choose one or more tags from the sidebar and click "Generate Recommendations" to compute similarity matches.
-              </p>
+              <div>
+                <h3 className="text-xl font-bold text-[#1F2937]">Select your interests to generate recommendations</h3>
+                <p className="text-[#6B7280] text-sm max-w-md mx-auto leading-relaxed mt-1">
+                  Pick topics from the left sidebar or select a quick starter preset below:
+                </p>
+              </div>
+
+              {/* Quick Presets */}
+              <div className="pt-2 border-t border-[#D1FAE5]">
+                <span className="text-xs font-bold text-[#047857] uppercase tracking-wider block mb-3">
+                  Quick Starter Presets
+                </span>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    onClick={() => applyPreset(['Artificial Intelligence', 'Python', 'Machine Learning'])}
+                    className="btn-outline text-xs py-2 px-4 flex items-center gap-1.5"
+                  >
+                    <span>🤖</span> AI & Machine Learning
+                  </button>
+                  <button
+                    onClick={() => applyPreset(['Web Development', 'React', 'JavaScript', 'Full Stack'])}
+                    className="btn-outline text-xs py-2 px-4 flex items-center gap-1.5"
+                  >
+                    <span>🌐</span> Web & React Engineering
+                  </button>
+                  <button
+                    onClick={() => applyPreset(['Cloud Computing', 'DevOps', 'System Design'])}
+                    className="btn-outline text-xs py-2 px-4 flex items-center gap-1.5"
+                  >
+                    <span>☁️</span> Cloud & DevOps
+                  </button>
+                </div>
+              </div>
             </div>
           ) : isLoading ? (
             /* Skeleton Loading Grid */

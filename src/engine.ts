@@ -28,7 +28,7 @@ export function recommend(
 
   return results
     .sort((a, b) => b.matchScore - a.matchScore || b.rating - a.rating)
-    .slice(0, 10);
+    .slice(0, 24);
 }
 
 function buildReason(title: string, matched: string[]): string {
