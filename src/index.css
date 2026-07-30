@@ -42,38 +42,49 @@
 }
 
 @layer components {
-  .card {
-    @apply bg-white border border-[#D1FAE5] rounded-2xl transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(16,185,129,0.08)];
+  /* ── GLASSMORPHISM & CARD UTILITIES ── */
+  .card-glass {
+    @apply bg-white/90 backdrop-blur-xl border border-[#D1FAE5] rounded-2xl
+           transition-all duration-300 shadow-[0_4px_24px_-4px_rgba(16,185,129,0.08)];
   }
 
-  .card:hover {
-    @apply shadow-[0_12px_32px_-8px_rgba(16,185,129,0.2)] border-[#A7F3D0] -translate-y-1;
+  .card-3d {
+    @apply bg-white border border-[#D1FAE5] rounded-2xl transition-all duration-300
+           shadow-[0_4px_20px_-4px_rgba(16,185,129,0.08)];
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
   }
 
+  .card-3d:hover {
+    @apply border-[#34D399] -translate-y-2 shadow-[0_20px_40px_-12px_rgba(16,185,129,0.22)];
+  }
+
+  /* ── BUTTON STYLES ── */
   .btn-primary {
-    @apply bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-semibold
-           px-6 py-3 rounded-xl transition-all duration-300
-           hover:shadow-[0_8px_25px_-5px_rgba(16,185,129,0.4)] hover:scale-[1.03] active:scale-[0.98] cursor-pointer;
+    @apply bg-gradient-to-r from-[#10B981] via-[#059669] to-[#047857] text-white font-semibold
+           px-6 py-3.5 rounded-xl transition-all duration-300
+           shadow-[0_6px_20px_-4px_rgba(16,185,129,0.4)]
+           hover:shadow-[0_12px_28px_-4px_rgba(16,185,129,0.5)] hover:scale-[1.03] active:scale-[0.98] cursor-pointer;
   }
 
   .btn-outline {
-    @apply border border-[#10B981]/40 text-[#047857] font-semibold
-           px-6 py-3 rounded-xl transition-all duration-300
+    @apply border border-[#10B981]/50 text-[#047857] font-semibold bg-white/80 backdrop-blur-md
+           px-6 py-3.5 rounded-xl transition-all duration-300
            hover:bg-[#D1FAE5]/60 hover:border-[#10B981] hover:scale-[1.02] active:scale-[0.98] cursor-pointer;
   }
 
+  /* ── CHIP SELECTION STYLES ── */
   .chip-default {
     @apply px-3.5 py-1.5 rounded-xl text-xs font-semibold border
            transition-all duration-200 cursor-pointer select-none
-           bg-white border-[#A7F3D0] text-[#374151]
-           hover:border-[#10B981] hover:bg-[#D1FAE5]/50 hover:scale-[1.02];
+           bg-white/90 border-[#A7F3D0] text-[#374151]
+           hover:border-[#10B981] hover:bg-[#D1FAE5]/50 hover:scale-[1.03];
   }
 
   .chip-selected {
     @apply px-3.5 py-1.5 rounded-xl text-xs font-semibold
            transition-all duration-200 cursor-pointer select-none
            bg-gradient-to-r from-[#10B981] to-[#059669]
-           text-white border-0 scale-[1.02]
-           shadow-[0_4px_14px_rgba(16,185,129,0.35)];
+           text-white border-0 scale-[1.03]
+           shadow-[0_4px_16px_rgba(16,185,129,0.38)];
   }
 }

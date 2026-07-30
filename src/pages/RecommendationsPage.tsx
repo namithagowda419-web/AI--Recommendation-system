@@ -20,7 +20,7 @@ export default function RecommendationsPage() {
     );
   }
 
-  /* ── Generate recommendations with smooth loading effect ── */
+  /* ── Generate recommendations ── */
   function handleGenerate() {
     if (selectedInterests.length === 0) return;
     setIsLoading(true);
@@ -29,7 +29,7 @@ export default function RecommendationsPage() {
       setResults(res);
       setHasGenerated(true);
       setIsLoading(false);
-    }, 400);
+    }, 350);
   }
 
   /* ── Filter results by search + category ── */
@@ -47,20 +47,20 @@ export default function RecommendationsPage() {
   }, [results, activeCategory, searchQuery]);
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {/* Background glow effects */}
-      <div className="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-[#10B981]/10 blur-3xl pointer-events-none" />
-      <div className="absolute top-40 right-10 w-80 h-80 rounded-full bg-[#34D399]/15 blur-3xl pointer-events-none" />
+      <div className="absolute top-10 left-1/4 w-[500px] h-[500px] rounded-full bg-[#10B981]/12 blur-3xl pointer-events-none animate-float-slow" />
+      <div className="absolute top-48 right-10 w-96 h-96 rounded-full bg-[#34D399]/15 blur-3xl pointer-events-none animate-float-reverse" />
 
-      {/* Page header */}
+      {/* Page Header */}
       <div className="mb-10 animate-slide-up">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A7F3D0] bg-white/90 backdrop-blur-md text-[#047857] text-xs font-semibold mb-4 shadow-sm">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A7F3D0] bg-white/90 backdrop-blur-md text-[#047857] text-xs font-semibold mb-4 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-          Mint Green Engine · Tag Similarity Matching
+          Mint Green Engine · Similarity Logic Active
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">AI Recommendation System</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">AI Recommendation Studio</h1>
         <p className="mt-2 text-[#6B7280] text-base">
-          Select your interest tags to compute real-time similarity scores and reveal top matching resources.
+          Select interest tags to match against 50+ curated items. Click any card to open the resource directly.
         </p>
       </div>
 
@@ -68,10 +68,12 @@ export default function RecommendationsPage() {
       <div className="flex flex-col lg:flex-row gap-8">
 
         {/* ── LEFT PANEL: Interest Selection Sidebar ── */}
-        <aside className="w-full lg:w-80 shrink-0">
-          <div className="card p-6 space-y-6 lg:sticky lg:top-24 shadow-sm">
+        <aside className="w-full lg:w-84 shrink-0">
+          <div className="card-glass p-6 space-y-6 lg:sticky lg:top-24 shadow-md border-[#A7F3D0]">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#1F2937]">Select Your Interests</h2>
+              <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
+                <span>⚡</span> Select Your Interests
+              </h2>
               {selectedInterests.length > 0 && (
                 <button
                   onClick={() => {
@@ -87,7 +89,7 @@ export default function RecommendationsPage() {
             </div>
 
             <p className="text-xs text-[#6B7280] leading-relaxed">
-              Pick one or more tags below. The similarity engine will match items based on shared tags.
+              Pick one or more technical tags below to calculate instant similarity scores.
             </p>
 
             {/* Interest Chips */}
@@ -109,7 +111,7 @@ export default function RecommendationsPage() {
 
             {/* Selected count */}
             {selectedInterests.length > 0 && (
-              <div className="text-xs text-[#6B7280] font-medium pt-1">
+              <div className="text-xs text-[#6B7280] font-medium pt-1 border-t border-[#D1FAE5]">
                 <span className="text-[#047857] font-bold">{selectedInterests.length}</span> interest
                 {selectedInterests.length > 1 ? 's' : ''} selected
               </div>
@@ -124,7 +126,7 @@ export default function RecommendationsPage() {
               {isLoading ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  Calculating Similarity…
+                  Computing Matches…
                 </>
               ) : (
                 '✨ Generate Recommendations'
@@ -132,8 +134,8 @@ export default function RecommendationsPage() {
             </button>
 
             {/* Formula hint card */}
-            <div className="p-3.5 rounded-xl bg-[#F0FDF4] border border-[#D1FAE5] text-[11px] text-[#4B5563] leading-relaxed">
-              <strong className="text-[#047857] font-semibold">Similarity Metric:</strong> Match % = (Matched Tags ÷ Total Selected Interests) × 100
+            <div className="p-3.5 rounded-xl bg-[#F0FDF4] border border-[#D1FAE5] text-[11px] text-[#4B5563] leading-relaxed shadow-2xs">
+              <strong className="text-[#047857] font-semibold">Match Score Formula:</strong> (Matched Tags ÷ Selected Interests) × 100
             </div>
           </div>
         </aside>
@@ -144,10 +146,10 @@ export default function RecommendationsPage() {
           {/* Search & Category Filters */}
           {hasGenerated && (
             <div className="space-y-4 animate-fade-in">
-              {/* Search bar */}
+              {/* Search input */}
               <div className="relative">
                 <svg
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -159,11 +161,19 @@ export default function RecommendationsPage() {
                   placeholder="Search recommendations by title, description, or tags…"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#D1FAE5] text-[#1F2937] text-sm placeholder-[#9CA3AF] focus:outline-none focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/20 transition-all shadow-sm"
+                  className="w-full pl-11 pr-10 py-3 rounded-xl bg-white border border-[#D1FAE5] text-[#1F2937] text-sm placeholder-[#9CA3AF] focus:outline-none focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/20 transition-all shadow-sm"
                 />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs bg-gray-100 hover:bg-gray-200 rounded-full w-5 h-5 flex items-center justify-center"
+                  >
+                    ✕
+                  </button>
+                )}
               </div>
 
-              {/* Category filter pills */}
+              {/* Category Filter Pills */}
               <div className="flex flex-wrap gap-2">
                 {CATEGORIES.map((cat) => (
                   <button
@@ -171,7 +181,7 @@ export default function RecommendationsPage() {
                     onClick={() => setActiveCategory(cat)}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                       activeCategory === cat
-                        ? 'bg-gradient-to-r from-[#10B981] to-[#059669] text-white shadow-[0_4px_12px_rgba(16,185,129,0.3)]'
+                        ? 'bg-gradient-to-r from-[#10B981] to-[#059669] text-white shadow-[0_4px_14px_rgba(16,185,129,0.35)]'
                         : 'bg-white border border-[#D1FAE5] text-[#6B7280] hover:border-[#10B981] hover:text-[#047857]'
                     }`}
                   >
@@ -182,24 +192,24 @@ export default function RecommendationsPage() {
             </div>
           )}
 
-          {/* Results State */}
+          {/* Results Area */}
           {!hasGenerated ? (
-            /* Initial Prompt State */
-            <div className="card p-16 text-center space-y-4 animate-fade-in border-[#D1FAE5]">
-              <div className="w-16 h-16 rounded-2xl bg-[#D1FAE5] flex items-center justify-center text-3xl mx-auto">
+            /* Initial Empty State */
+            <div className="card-glass p-16 text-center space-y-4 animate-fade-in border-[#D1FAE5]">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D1FAE5] to-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-3xl mx-auto shadow-sm">
                 🎯
               </div>
-              <h3 className="text-xl font-bold text-[#1F2937]">Select your interests to get started</h3>
+              <h3 className="text-xl font-bold text-[#1F2937]">Select your interests to generate recommendations</h3>
               <p className="text-[#6B7280] text-sm max-w-md mx-auto leading-relaxed">
-                Choose topics from the sidebar panel on the left and click "Generate Recommendations" to find the top matching items.
+                Choose one or more tags from the sidebar and click "Generate Recommendations" to compute similarity matches.
               </p>
             </div>
           ) : isLoading ? (
             /* Skeleton Loading Grid */
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="card h-84 animate-pulse p-4 space-y-4 border-[#D1FAE5] bg-[#FFFFFF]">
-                  <div className="w-full h-40 bg-[#E5E7EB] rounded-xl" />
+                <div key={i} className="card-glass h-88 animate-pulse p-4 space-y-4 border-[#D1FAE5] bg-white">
+                  <div className="w-full h-44 bg-[#E5E7EB] rounded-xl" />
                   <div className="h-4 bg-[#E5E7EB] rounded w-3/4" />
                   <div className="h-3 bg-[#E5E7EB] rounded w-full" />
                   <div className="h-3 bg-[#E5E7EB] rounded w-1/2" />
@@ -208,17 +218,17 @@ export default function RecommendationsPage() {
             </div>
           ) : filtered.length === 0 ? (
             /* No Results State */
-            <div className="card p-12 text-center space-y-3 animate-fade-in border-[#D1FAE5]">
+            <div className="card-glass p-12 text-center space-y-3 animate-fade-in border-[#D1FAE5]">
               <div className="text-4xl">🔍</div>
               <h3 className="text-base font-bold text-[#1F2937]">No matching recommendations found</h3>
               <p className="text-[#6B7280] text-sm">
-                Try adjusting your search query or selecting a different category filter.
+                Try clearing your search term or selecting a different category filter.
               </p>
               <button
                 onClick={() => { setSearchQuery(''); setActiveCategory('All'); }}
                 className="btn-outline text-sm px-4 py-2 mt-2"
               >
-                Clear Search & Filters
+                Clear Search & Category Filters
               </button>
             </div>
           ) : (
