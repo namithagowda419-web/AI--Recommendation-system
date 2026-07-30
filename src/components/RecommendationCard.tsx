@@ -7,6 +7,25 @@ interface Props {
 }
 
 export default function RecommendationCard({ item, rank, animationDelay = 0 }: Props) {
+  const getButtonText = (cat: string) => {
+    switch (cat) {
+      case 'YouTube':
+        return 'Open Video';
+      case 'Courses':
+        return 'Open Course';
+      case 'Tools':
+        return 'Open Tool';
+      case 'Repositories':
+        return 'Open Repository';
+      case 'Documentation':
+        return 'Open Docs';
+      case 'Practice':
+        return 'Open Platform';
+      default:
+        return 'Open Resource';
+    }
+  };
+
   return (
     <a
       href={item.url}
@@ -49,7 +68,7 @@ export default function RecommendationCard({ item, rank, animationDelay = 0 }: P
           <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[#D1FAE5]/95 text-[#047857] border border-[#A7F3D0] mb-1.5 shadow-sm">
             {item.category}
           </span>
-          <h3 className="text-base font-bold text-white leading-tight line-clamp-1 drop-shadow-md group-hover:text-[#A7F3D0] transition-colors">
+          <h3 className="text-base font-bold text-[#FFFFFF] leading-tight line-clamp-1 drop-shadow-md group-hover:text-[#A7F3D0] transition-colors">
             {item.title}
           </h3>
         </div>
@@ -105,7 +124,7 @@ export default function RecommendationCard({ item, rank, animationDelay = 0 }: P
         {/* Open resource CTA */}
         <div className="mt-auto pt-1">
           <div className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-[#10B981] via-[#059669] to-[#047857] text-white text-xs font-semibold shadow-sm group-hover:shadow-[0_6px_20px_rgba(16,185,129,0.35)] transition-all duration-300">
-            Open {item.category === 'YouTube' ? 'Video' : item.category === 'Courses' ? 'Course' : 'Resource'}
+            {getButtonText(item.category)}
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </div>
         </div>
