@@ -57,28 +57,28 @@ export default function RecommendationsPage() {
   }, [results, activeCategory, searchQuery]);
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Background glow effects */}
       <div className="absolute top-10 left-1/4 w-[500px] h-[500px] rounded-full bg-[#10B981]/12 blur-3xl pointer-events-none animate-float-slow" />
       <div className="absolute top-48 right-10 w-96 h-96 rounded-full bg-[#34D399]/15 blur-3xl pointer-events-none animate-float-reverse" />
 
       {/* Page Header */}
-      <div className="mb-10 animate-slide-up">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A7F3D0] bg-white/90 backdrop-blur-md text-[#047857] text-xs font-semibold mb-4 shadow-xs">
+      <div className="mb-8 animate-slide-up">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A7F3D0] bg-white/90 backdrop-blur-md text-[#047857] text-xs font-semibold mb-3 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-          RecoMint ⭐ · Similarity Logic Active
+          RecoMint ⭐ · 30 / 70 Studio Split Active
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">RecoMint Recommendation Studio</h1>
-        <p className="mt-2 text-[#6B7280] text-base">
-          Select interest tags in the left panel to compute real-time similarity scores and display top matching resources on the right.
+        <p className="mt-1.5 text-[#6B7280] text-base">
+          Select interest tags in the 30% left panel to compute real-time similarity scores and display matching resources in the 70% right panel.
         </p>
       </div>
 
-      {/* ── TWO-COLUMN LAYOUT ── */}
-      <div className="flex flex-col lg:flex-row gap-8">
+      {/* ── TWO-COLUMN LAYOUT (30% Left Sidebar / 70% Right Results Panel) ── */}
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
 
-        {/* ── LEFT PANEL: User Interest Selection ── */}
-        <aside className="w-full lg:w-84 shrink-0">
+        {/* ── LEFT PANEL (30% Width): Interest Selection Sidebar ── */}
+        <aside className="w-full lg:w-[30%] xl:w-[28%] shrink-0">
           <div className="card-glass p-6 space-y-6 lg:sticky lg:top-24 shadow-md border-[#A7F3D0]">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
@@ -150,8 +150,8 @@ export default function RecommendationsPage() {
           </div>
         </aside>
 
-        {/* ── RIGHT PANEL: Recommendation Results ── */}
-        <div className="flex-1 min-w-0 space-y-6">
+        {/* ── RIGHT PANEL (70% Width): Recommendation Results ── */}
+        <div className="w-full lg:w-[70%] xl:w-[72%] min-w-0 space-y-6">
 
           {/* Search & Category Filters */}
           {hasGenerated && (
@@ -212,7 +212,7 @@ export default function RecommendationsPage() {
               <div>
                 <h3 className="text-xl font-bold text-[#1F2937]">Select your interests to generate recommendations</h3>
                 <p className="text-[#6B7280] text-sm max-w-md mx-auto leading-relaxed mt-1">
-                  Choose topics from the left panel or select a quick starter preset below to calculate instant matches:
+                  Choose topics from the 30% left panel or select a quick starter preset below to calculate instant matches:
                 </p>
               </div>
 
