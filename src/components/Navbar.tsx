@@ -11,16 +11,16 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-[#D1FAE5]">
+    <nav className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-[#D1FAE5] shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#10B981] to-[#059669] flex items-center justify-center text-white font-extrabold text-sm shadow-[0_4px_12px_rgba(16,185,129,0.3)] transition-transform duration-300 group-hover:scale-105">
-              AI
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#10B981] to-[#059669] flex items-center justify-center text-white font-black text-sm shadow-[0_4px_14px_rgba(16,185,129,0.35)] transition-transform duration-300 group-hover:scale-105">
+              🌱
             </div>
             <span className="font-extrabold text-[#1F2937] text-xl tracking-tight">
-              Reco<span className="text-[#10B981]">Sys</span>
+              Reco<span className="text-[#10B981]">Mint</span>
             </span>
           </Link>
 
@@ -32,7 +32,7 @@ export default function Navbar() {
                 to={l.to}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                   location.pathname === l.to
-                    ? 'bg-[#D1FAE5] text-[#047857] font-semibold shadow-sm'
+                    ? 'bg-[#D1FAE5] text-[#047857] font-bold shadow-xs'
                     : 'text-gray-600 hover:text-[#10B981] hover:bg-[#D1FAE5]/40'
                 }`}
               >
@@ -43,7 +43,7 @@ export default function Navbar() {
               to="/recommendations"
               className="ml-3 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#10B981] to-[#059669] text-white hover:shadow-[0_6px_20px_rgba(16,185,129,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
-              Get Started →
+              Launch Studio →
             </Link>
           </div>
 
@@ -73,7 +73,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   location.pathname === l.to
-                    ? 'bg-[#D1FAE5] text-[#047857] font-semibold'
+                    ? 'bg-[#D1FAE5] text-[#047857] font-bold'
                     : 'text-gray-600 hover:text-[#10B981]'
                 }`}
               >

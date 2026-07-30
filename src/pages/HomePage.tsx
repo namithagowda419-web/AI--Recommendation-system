@@ -6,30 +6,30 @@ export default function HomePage() {
   const features = [
     {
       icon: '🎯',
-      title: 'Tag Similarity Matching',
-      desc: 'Select your preferred topics and our AI similarity engine matches them against our database in real time.',
+      title: 'Similarity Matching',
+      desc: 'Select your preferred topics and our engine matches them against our curated local dataset in real time.',
     },
     {
       icon: '📊',
       title: 'Transparent Match Scores',
-      desc: 'Every item features a 0-100% similarity score with a detailed explanation of why it fits your interests.',
+      desc: 'Every recommendation displays a 0-100% similarity score with a detailed explanation of why it matches.',
     },
     {
       icon: '🚀',
-      title: '50 Curated AI Resources',
-      desc: 'Top courses, books, tools, articles, YouTube channels, internships, and hackathons updated for 2026.',
+      title: 'Rich Local Dataset',
+      desc: 'Top YouTube videos, courses, books, articles, repos, docs, practice platforms, internships, and hackathons.',
     },
     {
       icon: '⚡',
-      title: 'Zero Latency Engine',
+      title: 'Instant Local Results',
       desc: 'Calculated instantly on the client side with zero API latency, zero backend delays, and 100% privacy.',
     },
   ];
 
   const stats = [
-    { value: '50', label: 'Curated Items' },
-    { value: '8', label: 'Categories' },
-    { value: '15', label: 'Interest Tags' },
+    { value: '30+', label: 'Curated Items' },
+    { value: '11', label: 'Categories' },
+    { value: '18', label: 'Interest Tags' },
     { value: '100%', label: 'Deterministic AI' },
   ];
 
@@ -53,21 +53,21 @@ export default function HomePage() {
       {/* ── HERO SECTION ── */}
       <section className="relative py-24 sm:py-32">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-slide-up">
-          {/* AI Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#A7F3D0] bg-white/90 backdrop-blur-md text-[#047857] text-xs font-semibold mb-8 shadow-sm">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#A7F3D0] bg-white/90 backdrop-blur-md text-[#047857] text-xs font-semibold mb-8 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-            AI Recommendation Engine v3.0 · Project 3
+            RecoMint ⭐ · Project 3 AI Recommendation Engine
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#1F2937] leading-[1.12] mb-8">
-            Next-Gen AI Recommendation
+            Smart Tech Resource
             <span className="block bg-gradient-to-r from-[#10B981] via-[#059669] to-[#34D399] bg-clip-text text-transparent drop-shadow-xs">
-              System
+              Recommendation Engine
             </span>
           </h1>
 
           <p className="text-lg sm:text-xl text-[#4B5563] max-w-2xl mx-auto mb-10 leading-relaxed">
-            Empowering developers, students, and researchers to discover personalized courses, videos, books, tools, and career opportunities matched to their exact interests.
+            Select your technical interests to find tailored courses, videos, repos, documentation, practice platforms, internships, and hackathons using similarity logic.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -75,14 +75,14 @@ export default function HomePage() {
               onClick={() => navigate('/recommendations')}
               className="btn-primary text-base px-9 py-4 w-full sm:w-auto flex items-center justify-center gap-2 group"
             >
-              <span>Get Started Now</span>
+              <span>Launch RecoMint</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </button>
             <button
               onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
               className="btn-outline text-base px-9 py-4 w-full sm:w-auto"
             >
-              How It Works
+              Explore Features
             </button>
           </div>
 
@@ -105,10 +105,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-xs font-bold text-[#047857] bg-[#D1FAE5] px-4 py-1.5 rounded-full border border-[#A7F3D0] uppercase tracking-widest">
-              SaaS Capabilities
+              RecoMint Engine
             </span>
             <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">
-              Designed for Speed & Explainable Intelligence
+              Designed for Speed & Explainable Recommendations
             </h2>
             <p className="mt-3 text-[#6B7280] max-w-xl mx-auto text-sm">
               Discover why thousands use our tag-similarity engine for transparent AI resource discovery.
@@ -137,7 +137,7 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="card-glass p-10 sm:p-14 border-[#A7F3D0] bg-gradient-to-br from-white via-[#F0FDF4] to-[#D1FAE5]/30 text-center space-y-6 shadow-xl">
             <span className="text-xs font-bold text-[#047857] bg-[#D1FAE5] px-4 py-1.5 rounded-full border border-[#A7F3D0] uppercase tracking-widest inline-block">
-              Similarity Algorithm
+              Similarity Logic
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#1F2937]">How Similarity Score Is Computed</h2>
             <div className="inline-block px-8 py-5 rounded-2xl bg-white border border-[#A7F3D0] font-mono text-[#047857] text-base sm:text-xl shadow-sm">
@@ -152,7 +152,7 @@ export default function HomePage() {
                 onClick={() => navigate('/recommendations')}
                 className="btn-primary inline-block px-8 py-3.5"
               >
-                Launch Recommendation Engine →
+                Launch RecoMint Engine →
               </button>
             </div>
           </div>

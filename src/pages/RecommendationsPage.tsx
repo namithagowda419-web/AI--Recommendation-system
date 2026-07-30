@@ -15,10 +15,9 @@ export default function RecommendationsPage() {
 
   /* ── Toggle interest chip ── */
   function toggleInterest(tag: string) {
-    setSelectedInterests((prev) => {
-      const next = prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag];
-      return next;
-    });
+    setSelectedInterests((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
   }
 
   /* ── Quick Presets ── */
@@ -67,23 +66,23 @@ export default function RecommendationsPage() {
       <div className="mb-10 animate-slide-up">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A7F3D0] bg-white/90 backdrop-blur-md text-[#047857] text-xs font-semibold mb-4 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-          Mint Green Engine · Similarity Logic Active
+          RecoMint ⭐ · Similarity Logic Active
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">AI Recommendation Studio</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">RecoMint Recommendation Studio</h1>
         <p className="mt-2 text-[#6B7280] text-base">
-          Select interest tags to match against 30+ curated resources across Courses, Videos, Repos, Books, Practice, and Opportunities.
+          Select interest tags in the left panel to compute real-time similarity scores and display top matching resources on the right.
         </p>
       </div>
 
-      {/* ── TWO-PANEL LAYOUT ── */}
+      {/* ── TWO-COLUMN LAYOUT ── */}
       <div className="flex flex-col lg:flex-row gap-8">
 
-        {/* ── LEFT PANEL: Interest Selection Sidebar ── */}
+        {/* ── LEFT PANEL: User Interest Selection ── */}
         <aside className="w-full lg:w-84 shrink-0">
           <div className="card-glass p-6 space-y-6 lg:sticky lg:top-24 shadow-md border-[#A7F3D0]">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
-                <span>⚡</span> Select Your Interests
+                <span>🌱</span> Select Your Interests
               </h2>
               {selectedInterests.length > 0 && (
                 <button
@@ -100,7 +99,7 @@ export default function RecommendationsPage() {
             </div>
 
             <p className="text-xs text-[#6B7280] leading-relaxed">
-              Pick one or more technical tags below to calculate instant similarity scores.
+              Pick one or more interest tags below to compute deterministic similarity scores.
             </p>
 
             {/* Interest Chips */}
@@ -146,12 +145,12 @@ export default function RecommendationsPage() {
 
             {/* Formula hint card */}
             <div className="p-3.5 rounded-xl bg-[#F0FDF4] border border-[#D1FAE5] text-[11px] text-[#4B5563] leading-relaxed shadow-2xs">
-              <strong className="text-[#047857] font-semibold">Match Score Formula:</strong> (Matched Tags ÷ Selected Interests) × 100
+              <strong className="text-[#047857] font-semibold">Similarity Formula:</strong> (Matched Tags ÷ Selected Interests) × 100
             </div>
           </div>
         </aside>
 
-        {/* ── RIGHT PANEL: Search, Category Filters, and Results ── */}
+        {/* ── RIGHT PANEL: Recommendation Results ── */}
         <div className="flex-1 min-w-0 space-y-6">
 
           {/* Search & Category Filters */}
@@ -205,15 +204,15 @@ export default function RecommendationsPage() {
 
           {/* Results Area */}
           {!hasGenerated ? (
-            /* Initial Empty State with Quick Presets */
+            /* Initial Empty State with Quick Starter Presets */
             <div className="card-glass p-10 text-center space-y-6 animate-fade-in border-[#D1FAE5]">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D1FAE5] to-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-3xl mx-auto shadow-sm">
-                🎯
+                🌱
               </div>
               <div>
                 <h3 className="text-xl font-bold text-[#1F2937]">Select your interests to generate recommendations</h3>
                 <p className="text-[#6B7280] text-sm max-w-md mx-auto leading-relaxed mt-1">
-                  Pick topics from the left sidebar or select a quick starter preset below:
+                  Choose topics from the left panel or select a quick starter preset below to calculate instant matches:
                 </p>
               </div>
 
@@ -262,7 +261,7 @@ export default function RecommendationsPage() {
               <div className="text-4xl">🔍</div>
               <h3 className="text-base font-bold text-[#1F2937]">No matching recommendations found</h3>
               <p className="text-[#6B7280] text-sm">
-                Try clearing your search term or selecting a different category filter.
+                Try clearing your search query or selecting a different category filter.
               </p>
               <button
                 onClick={() => { setSearchQuery(''); setActiveCategory('All'); }}
@@ -272,7 +271,7 @@ export default function RecommendationsPage() {
               </button>
             </div>
           ) : (
-            /* Results Grid with Staggered Animations */
+            /* Results Grid on Right Panel */
             <div className="space-y-4">
               <div className="flex items-center justify-between text-xs text-[#6B7280]">
                 <span>
